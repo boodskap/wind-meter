@@ -87,7 +87,7 @@ The electronics cost about **₹2,100**, plus about ₹1,100 for bearings, print
 | Stainless steel for the rotor: M5 × 60 mm hex bolt threaded all the way, 2 M5 locking nuts (5 mm high), 2 washers 5.3 × 15 mm | | 60 |
 | Other stainless screws: [see below](#screws) | | 160 |
 | Steel wire rope, 2 mm, about 1 m, with 2 clamps | | 80 |
-| Two-wire cable, about 50 cm; cable ties; neutral-cure silicone; epoxy; foam tape; heat-shrink | | 200 |
+| Two-wire cable, about 50 cm; cable ties; neutral-cure silicone; epoxy; foam tape; heat-shrink; for the circuit board also Kapton tape and a soft foam pad, 7 mm thick | | 200 |
 
 A 1 inch steel pipe (33.7 mm outside) for the pole is extra.
 
@@ -225,7 +225,7 @@ Throw the part away if it cracks, creaks or shows white marks. The figures are t
 > [!WARNING]
 > **Keep the battery in another place until step 15.** Heat or a slipped iron can set a lithium cell on fire. All soldering comes first.
 
-10. If you use the [circuit board](#circuit-board), prepare it and the tray as described there. Otherwise strap both radio boards to the tray with a cable tie through the slots beside them, and do all the wiring there. Solder on the boards' halves of the three plugs, and the heat switch on wires long enough to reach the battery.
+10. If you use the [circuit board](#circuit-board), prepare it and the tray as described there. Otherwise strap both radio boards to the tray with a cable tie through the slots right beside them, and do all the wiring there. The slots at the other end of the tray are blocked by the battery bay's wall, so hold anything there with foam tape. Solder on the boards' halves of the three plugs, and the heat switch on wires long enough to reach the battery.
 11. Screw the sunshade to the hood through the spacers with the four M2.5 × 12 mm screws and their nuts, and bond in the panel. Lead its wires through the wire sleeve into the hood and solder on their plug. Seal the panel's edge, the sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
 
 ### Together
