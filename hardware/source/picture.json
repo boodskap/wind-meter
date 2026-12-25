@@ -300,7 +300,7 @@
         "r"
       ],
       "hub_nut": [
-        "M5 nut",
+        "First locking nut",
         "clamps the hub",
         "r"
       ],
@@ -315,7 +315,7 @@
         "r"
       ],
       "lock_nut": [
-        "Locking nut",
+        "Second locking nut",
         "goes on from below",
         "r"
       ],

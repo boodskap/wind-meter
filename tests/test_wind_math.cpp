@@ -159,6 +159,33 @@ static void testStuck() {
   CHECK(!log.stuck() && log.gust().turns == 0);
 }
 
+static void testSuddenStop() {
+  for (const uint32_t offset : {0u, 20000u, 59999u}) {  // wherever in a minute it stops
+    WindLog log;
+    log.begin(0);
+    uint32_t now = blow(log, 0, 10 * kMinute + offset, 130);  // 36 km/h, and then nothing
+    log.update(now += 28 * kMinute);
+    CHECK(!log.stuck());
+    log.update(now += 4 * kMinute);
+    CHECK(log.stuck());
+    log.turn(now);  // it turns after all
+    CHECK(!log.stuck());
+    log.update(now += 2 * kHour);
+    CHECK(!log.stuck());
+  }
+  // The same wind dying down over minutes is no fault, and neither is a light wind that stops.
+  WindLog log;
+  log.begin(0);
+  uint32_t now = blow(log, 0, 10 * kMinute, 130);
+  now = blow(log, now, 3 * kMinute, 500);
+  log.update(now += 5 * kHour);
+  CHECK(!log.stuck());
+  log.begin(0);
+  now = blow(log, 0, 10 * kMinute, 300);
+  log.update(now += 5 * kHour);
+  CHECK(!log.stuck());
+}
+
 static void testNews() {
   GustNews news;
   CHECK(!news.isNews(499, 0) && news.isNews(500, 0));
@@ -184,6 +211,7 @@ int main() {
   testAgainstPlain();
   testLostReport();
   testStuck();
+  testSuddenStop();
   testNews();
   if (failures) return std::printf("%d checks failed\n", failures), EXIT_FAILURE;
   std::puts("All wind checks passed");

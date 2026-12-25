@@ -3,7 +3,6 @@ part "Mast with bearing seats" {
   material "ASA" (density: 1070 kg/m3)
   color "#ece9e1"
   made by print(walls: 6, infill: 100)
-  or made by print(walls: 6, infill: 100), material "PETG"
 
   // why: lifts the cups about 50 mm clear of the solar panel, out of the air that it disturbs
   param high = 135 mm in 110..160 mm "Height"
@@ -31,7 +30,8 @@ part "Mast with bearing seats" {
   sketch window_plan on yz(20 mm) { window = rect(4.6 mm, 19 mm, center: [0, high - 16.5 mm]) }
   window = cut(window_plan, depth: 9 mm)
   // STANDARD MOUNT: four M2.5 pilots from below, 30 x 32 mm apart
-  mount_pilots = hole(foot.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.1 mm, depth: 6.5 mm)
+  // why: 9 mm of thread for M2.5 x 14 mm screws. 5 mm left too little against pull-out in a storm
+  mount_pilots = hole(foot.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.1 mm, depth: 9.5 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame head = place(origin: [0, 0, high], z: [0, 0, 1])

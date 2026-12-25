@@ -43,6 +43,10 @@ class WindLog {
   // Outdoors on a pole, three days without one turn mean a stuck or lost rotor, a lost magnet
   // or a broken wire, rather than calm.
   static constexpr uint32_t kStuckMinutes = 3 * 24 * 60;
+  // Wind dies down over some minutes. A rotor that turned fast, stands two minutes later and
+  // stays so for half an hour has more likely come off or jammed.
+  static constexpr uint32_t kFastTurns = 300;  // in one minute: about 23 km/h
+  static constexpr uint32_t kStopMinutes = 30;
 
   void begin(uint32_t now) {
     *this = WindLog();
@@ -56,6 +60,7 @@ class WindLog {
     minutes_[minute_]++;
     turns_++;
     minutesStill_ = 0;
+    suddenStop_ = false;
     newest_ = (newest_ + 1) % kTimes;
     times_[newest_] = now;
     if (known_ < kTimes) known_++;
@@ -78,6 +83,8 @@ class WindLog {
   void update(uint32_t now) {
     while (now - minuteStart_ >= kMinuteMs) {
       minuteStart_ += kMinuteMs;
+      // The minute that ends now is the first without a turn, and the one before the last was fast.
+      if (minutesStill_ == 1 && minutes_[minute_] == 0 && minutes_[(minute_ + kMinutes - 1) % (kMinutes + 1)] >= kFastTurns) suddenStop_ = true;
       minute_ = (minute_ + 1) % (kMinutes + 1);
       minutes_[minute_] = 0;
       if (full_ < kMinutes) full_++;
@@ -103,7 +110,7 @@ class WindLog {
   }
 
   uint32_t turns() const { return turns_; }  // since power-up
-  bool stuck() const { return minutesStill_ >= kStuckMinutes; }
+  bool stuck() const { return minutesStill_ >= kStuckMinutes || (suddenStop_ && minutesStill_ >= kStopMinutes); }
 
  private:
   // Enough for 3 seconds at 85 turns a second
@@ -117,6 +124,7 @@ class WindLog {
   size_t minute_ = 0;
   uint32_t full_ = 0;  // whole minutes in the list
   uint32_t minuteStart_ = 0, minutesStill_ = 0, turns_ = 0;
+  bool suddenStop_ = false;
   Stretch gust_;
 };
 
