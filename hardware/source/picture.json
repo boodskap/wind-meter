@@ -1,0 +1,347 @@
+{
+  "model": "model.json",
+  "out": ".",
+  "looks": {
+    "rotor": "orange",
+    "tray": "teal",
+    "bearing_spacer": "teal",
+    "carrier": "grey",
+    "pole_socket": "white",
+    "radio": "xiao_radio",
+    "battery": "lipo",
+    "panel": "solar_panel",
+    "heat_switch": "cream",
+    "upper": "steel",
+    "lower": "steel",
+    "bolt": "metal",
+    "washer_*": "metal",
+    "hub_nut": "metal",
+    "lock_nut": "metal",
+    "magnet": "red",
+    "reed": "green",
+    "pipe": "grey"
+  },
+  "cutaway": {
+    "hide": [
+      "reed",
+      "magnet",
+      "pipe"
+    ],
+    "view": [
+      1,
+      -0.05,
+      0.17
+    ],
+    "plane": {
+      "axis": "x",
+      "at": 0,
+      "remove": "+"
+    },
+    "cut": [
+      "carrier",
+      "mast",
+      "rotor",
+      "pole_socket",
+      "base",
+      "tray",
+      "hood",
+      "shade",
+      "panel",
+      "wire_sleeve",
+      "bearing_spacer",
+      "upper",
+      "lower",
+      "washer_*",
+      "hub_nut",
+      "lock_nut"
+    ],
+    "labels": {
+      "panel": [
+        "Solar panel",
+        "charges the battery",
+        "l"
+      ],
+      "hood": [
+        "Printed hood",
+        "sheds rain",
+        "l"
+      ],
+      "radio": [
+        "XIAO + LoRa radio",
+        "counts turns and sends",
+        "l"
+      ],
+      "battery": [
+        "LiPo battery",
+        "under the tray",
+        "l"
+      ],
+      "pole_socket": [
+        "Pole socket",
+        "bolted through the pipe",
+        "l"
+      ],
+      "bolt": [
+        "M5 bolt",
+        "turns with the rotor",
+        "r"
+      ],
+      "rotor": [
+        "Three-cup rotor",
+        "184 mm across",
+        "r"
+      ],
+      "lower": [
+        "Two bearings",
+        "held by a locking nut",
+        "r"
+      ],
+      "mast": [
+        "Mast",
+        "comes off with four screws",
+        "r"
+      ],
+      "carrier": [
+        "Carrier plate",
+        "12 mm thick",
+        "r"
+      ],
+      "pole": [
+        "Pole",
+        "1 inch steel pipe",
+        "r"
+      ]
+    },
+    "scene": [
+      {
+        "name": "pole",
+        "cylinder": [
+          16.8,
+          120
+        ],
+        "at": [
+          0,
+          -49,
+          -70
+        ],
+        "look": "steel"
+      }
+    ]
+  },
+  "exploded": {
+    "view": [
+      1,
+      -0.3,
+      0.5
+    ],
+    "gap": 7,
+    "shift": {
+      "panel": [
+        0,
+        -55,
+        84
+      ],
+      "shade": [
+        0,
+        -55,
+        72
+      ],
+      "spacers": [
+        0,
+        -55,
+        64
+      ],
+      "wire_sleeve": [
+        0,
+        -55,
+        64
+      ],
+      "hood": [
+        0,
+        -55,
+        106
+      ],
+      "radio": [
+        0,
+        -55,
+        57
+      ],
+      "tray": [
+        0,
+        -55,
+        35
+      ],
+      "battery": [
+        0,
+        -55,
+        9
+      ],
+      "heat_switch": [
+        0,
+        -55,
+        9
+      ],
+      "base": [
+        0,
+        -55,
+        -27
+      ],
+      "magnet": [
+        0,
+        24,
+        0
+      ],
+      "reed": [
+        0,
+        30,
+        0
+      ]
+    },
+    "rows": [
+      "bolt",
+      "washer_top",
+      "rotor",
+      [
+        "washer_under",
+        "magnet"
+      ],
+      "hub_nut",
+      [
+        "upper",
+        "panel"
+      ],
+      [
+        "bearing_spacer",
+        "shade"
+      ],
+      [
+        "lower",
+        "spacers",
+        "wire_sleeve"
+      ],
+      "lock_nut",
+      [
+        "mast",
+        "reed",
+        "hood",
+        "radio",
+        "tray",
+        "battery",
+        "heat_switch",
+        "base"
+      ],
+      "carrier",
+      "pole_socket"
+    ],
+    "labels": {
+      "panel": [
+        "Solar panel",
+        "5 V, 60 mA, 68 × 37 mm",
+        "l"
+      ],
+      "shade": [
+        "Sunshade",
+        "printed",
+        "l"
+      ],
+      "spacers": [
+        "Spacers",
+        "printed, air gap for cooling",
+        "l"
+      ],
+      "hood": [
+        "Hood",
+        "printed",
+        "l"
+      ],
+      "radio": [
+        "XIAO nRF52840 + radio",
+        "Wio-SX1262, 865 MHz",
+        "l"
+      ],
+      "tray": [
+        "Tray",
+        "printed",
+        "l"
+      ],
+      "battery": [
+        "LiPo battery",
+        "500 mAh, protected",
+        "l"
+      ],
+      "heat_switch": [
+        "Heat switch",
+        "KSD9700, 40 °C, N/C",
+        "l"
+      ],
+      "base": [
+        "Case base",
+        "printed",
+        "l"
+      ],
+      "bolt": [
+        "M5 × 60 mm bolt",
+        "stainless steel",
+        "r"
+      ],
+      "washer_top": [
+        "Two wide washers",
+        "above and below the hub",
+        "r"
+      ],
+      "rotor": [
+        "Three-cup rotor",
+        "printed solid",
+        "r"
+      ],
+      "magnet": [
+        "Magnet",
+        "5 × 3 mm, glued in the skirt",
+        "r"
+      ],
+      "hub_nut": [
+        "M5 nut",
+        "clamps the hub",
+        "r"
+      ],
+      "upper": [
+        "Two ball bearings",
+        "625ZZ",
+        "r"
+      ],
+      "bearing_spacer": [
+        "Bearing spacer",
+        "printed",
+        "r"
+      ],
+      "lock_nut": [
+        "Locking nut",
+        "goes on from below",
+        "r"
+      ],
+      "reed": [
+        "Reed switch",
+        "2 × 14 mm, in the mast",
+        "r"
+      ],
+      "mast": [
+        "Mast",
+        "printed solid",
+        "r"
+      ],
+      "carrier": [
+        "Carrier plate",
+        "printed solid",
+        "r"
+      ],
+      "pole_socket": [
+        "Pole socket",
+        "printed solid",
+        "r"
+      ]
+    },
+    "hide": [
+      "pipe"
+    ]
+  }
+}

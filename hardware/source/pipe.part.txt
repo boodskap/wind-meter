@@ -1,0 +1,13 @@
+partdown 3
+part "Pole" {
+  bought
+  designation "1 inch pipe, 33.4 to 33.7 mm outside"
+  color "#d9dde0"
+  mass 200 g
+  param d = 33.6 mm in 1..60 mm "Diameter"
+  param length = 180 mm in 1..400 mm "Length"
+  sketch plan on xy { disc = circle(d: d) }
+  body = extrude(plan, length)
+  frame foot = place(body.bottom, at: [0, 0])
+  frame middle = place(origin: [0, 0, length / 2], z: [0, 0, 1])
+}

@@ -1,0 +1,337 @@
+# Wind Meter
+
+A small solar wind meter that you can print and build yourself. Three cups turn in the wind, and the meter counts the turns. It sends the wind speed and the gusts by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
+
+![The wind meter: a three-cup rotor on a mast, beside a small case with a solar panel, both on one plate over a pole](docs/images/hero.png)
+
+> [!IMPORTANT]
+> This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, run on a real board or tried in wind yet. Have someone qualified check the design, the mounting and the wiring before you put it up. Never mount it above a place where people walk, sit or park. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+
+## What it does
+
+- **Wind speed**, averaged over about ten minutes, and the **strongest gust** of about three seconds since the last report, both in km/h.
+- **Tells you about strong gusts early.** A gust of 50 km/h or more is sent at once, unless a similar one was sent within the last hour.
+- **Notices a stopped rotor.** After three days without one turn it reports a fault.
+- **Runs on sunlight.** The switch uses almost no power, so a 500 mAh battery and a small solar panel are enough.
+- **Several ways to hold the rotor.** See [If the rotor breaks or comes loose](#if-the-rotor-breaks-or-comes-loose).
+- **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
+- **Ready for a weather station.** The mast with its rotor works alone and [comes off with four screws](#using-the-wind-part-elsewhere).
+
+```mermaid
+flowchart LR
+  F[Rotor and mast] -- switch, 2 wires --> A[Solar case]
+  A -- LoRa --> R[Home receiver]
+  A -. or LoRaWAN .-> G[Gateway and network server]
+  R --> D[Display and web page]
+  R -- home Wi-Fi --> S[Boodskap]
+  G --> S
+```
+
+## Contents
+
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [If the rotor breaks](#if-the-rotor-breaks-or-comes-loose) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibration](#calibration) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the wind meter on its pole, with its parts named](docs/images/cutaway.png)
+
+![Exploded view of the wind meter with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the small screws and cables are not shown.
+
+## How it works
+
+![Section through the top of the mast, with the bearings, the magnet and the switch](docs/images/inside.png)
+
+A cup catches more wind on its hollow side than on its pointed side, so the rotor turns, anticlockwise seen from above, whichever way the wind blows. A magnet in the skirt of the rotor passes a sealed reed switch in the mast. **The switch closes once in every turn.** The program counts these closings and ignores the chatter of the contact.
+
+Wind speed = turns in a second × the wind that passes in one turn. For this rotor we start with **1300 mm for each turn**, so one turn a second is 4.7 km/h. This is a guess from the size of the rotor. Studies of cup rotors find that the wind moves about 2.5 to 3.5 times as fast as the cups ([Sensors, 2012](https://www.mdpi.com/1424-8220/12/5/6198/html)), so the true figure could be anywhere from about 1070 to 1500. Until you [calibrate](#calibration) it, **the readings can be wrong by a fifth or more**.
+
+## If the rotor breaks or comes loose
+
+A rotor that comes off at height can hurt somebody. These features are meant to make that less likely. None of them has been tried on a real unit.
+
+| What could happen | What is meant to prevent it |
+|---|---|
+| The rotor lifts off or drops | Each bearing sits against its own shoulder in the mast, one facing up and one facing down. With the bolt and nuts tight, the rotor should move neither way |
+| The nut works loose | The nut under the bearings is a locking nut with a nylon ring. A second nut clamps the hub between two wide washers |
+| An arm cracks | A ring joins the three arms near the cups, so a cracked arm should stay attached. It cannot hold a cup that breaks off beyond the ring |
+| The pole socket breaks | A steel wire rope goes through two eyes in the plate and round the pole. It holds the plate, **not the rotor** |
+| The rotor stops, or its magnet or switch fails | The meter reports `sensor_fault` after three days without a turn |
+
+If a rotor is gone, the meter shows no wind at first, and the fault only comes three days later. So look at the rotor after every storm, and take the meter down once a year. Check for cracks, white marks and play in the bearings. Fit a new printed rotor when in doubt, and every two years in any case. That interval is our guess, not a tested life.
+
+**Keep people out of the area under it.** A loose piece in strong wind can fly well to the side.
+
+## Parts and cost
+
+The electronics cost about **₹2,000**, plus about ₹1,050 for bearings, printing and assembly, so about **₹3,050** in all. Prices are before delivery, seen in December 2026, so check them before you order. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
+
+| Part | Qty | About ₹ |
+|---|---|---|
+| **Electronics** | | **2,004** |
+| Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 1 | 299 |
+| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
+| Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 1 | 75 |
+| KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
+| 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
+| 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
+| Reed switch, normally open, 2 × 14 mm glass ([ElectronicsComp](https://www.electronicscomp.com/white-reed-switch-y213-214mm-normal-open)). Buy a few, because the glass breaks easily | 1 | 14 |
+| Neodymium magnet, disc 5 × 3 mm ([JustKraft](https://justkraft.com/product/5mm-round-neodymium-magnet---3mm-thick---powerful-rare-earth-n35-disc-magnet---1-piece-nm5x3)) | 1 | 5 |
+| Resistors 220 kΩ and 1 kΩ, capacitor 10 nF | 1 each | 10 (est.) |
+| **Bearings, printing and assembly** | | **1,045 (mostly est.)** |
+| Ball bearings 625ZZ, 5 × 16 × 5 mm ([pack of 4](https://flipkart.com/rpi-shop-625zz-5mm-x-16mm-5mm-double-shielded-miniature-ball-bearing-3d-printers-robotics-diy-projects-pack-4-pcs-wheel-bearing/p/itmf582f1d55cccc)) | 2 | 145 |
+| ASA filament, about 400 g, at ₹850 to ₹1,100 a kg, and 1 g of PETG | | 400 |
+| Stainless steel for the rotor: M5 × 60 mm hex bolt threaded all the way, M5 nut, M5 locking nut, 2 washers 5.3 × 15 mm | | 60 |
+| Other stainless screws: [see below](#screws) | | 160 |
+| Steel wire rope, 2 mm, about 60 cm, with 2 clamps | | 80 |
+| Two-wire cable, about 50 cm; cable ties; neutral-cure silicone; epoxy; foam tape; heat-shrink | | 200 |
+
+A 1 inch steel pipe (33.7 mm outside) for the pole is extra.
+
+### Screws
+
+| Screw | Qty | Where |
+|---|---|---|
+| M2.5 × 10 mm, pan head, self-tapping | 8 | Mast and case base, from below the plate |
+| **M2.5 × 14 mm**, pan head, self-tapping | 3 | Tray to case base. Shorter ones hardly reach into the base |
+| M2.5 × 10 mm, pan head, self-tapping | 4 | Hood to case base |
+| M2.5 × 12 mm countersunk, with nuts | 4 | Sunshade to hood, through the spacers |
+| M4 × 30 mm countersunk, with locking nuts | 4 | Pole socket to plate |
+| M4 × 50 mm with a locking nut | 1 | Through the pole socket and the pipe |
+
+## Printing
+
+The STL files in [`hardware/stl`](hardware/stl) are already turned the right way up, and by our check none needs supports. The three `all_printed_parts` 3MF files in [`hardware`](hardware) are ready-arranged plates for a 256 mm bed. [The STEP file](hardware/wind_meter.step) is there for changes in CAD, and [`hardware/source`](hardware/source) has the design in text form.
+
+| File | Copies | Material | |
+|---|---|---|---|
+| `rotor` | 1 | ASA | **Solid: 4 walls, 100% infill.** Prints with the flat top on the bed, 184 mm across. Do not use a rotor with gaps, warping or poorly bonded layers |
+| `mast` | 1 | ASA | **Solid: 6 walls, 100% infill** |
+| `carrier_plate` | 1 | ASA | **Solid: 6 walls, 100% infill.** 183 mm long |
+| `pole_socket` | 1 | ASA | **Solid: 6 walls, 100% infill** |
+| `case_base`, `tray`, `hood`, `sunshade`, `wire_sleeve` | 1 each | ASA | The solar case, shared with other sensors. 4 walls, 30% infill |
+| `spacer_print_4` | 4 | ASA | Print solid |
+| `bearing_spacer` | 1 | PETG | Print solid. Its length matters: 24.2 mm |
+
+Use a 0.4 mm nozzle and 0.2 mm layers. ASA stands the sun and the heat. Print it in a closed printer, so that the layers bond well.
+
+## Wiring
+
+The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+
+![Wiring diagram with every part named](docs/images/wiring.png)
+
+| From | To |
+|---|---|
+| Panel + | Heat switch, first leg |
+| Heat switch, second leg | 1N5819, plain end |
+| Heat switch, second leg | 1N4733A zener, striped end |
+| 1N5819, striped end | XIAO 5V |
+| 1N4733A zener, plain end | GND |
+| Panel − | GND |
+| Battery +, through the plug | XIAO BAT+ pad |
+| Battery −, through the plug | XIAO BAT− pad |
+| 220 kΩ | Between 3V3 and D6 |
+| 10 nF | Between D6 and GND |
+| 1 kΩ | Between D6 and the reed switch's first wire |
+| Reed switch's second wire | GND |
+
+The reed switch works either way round. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+> [!CAUTION]
+> **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, and a wrong one can destroy the board. If you must change a cell's plug, cut and solder **one wire at a time**, because the two bare ends must never touch.
+
+## Loading the firmware
+
+The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+
+1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
+2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
+3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/wind_meter/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
+   ```sh
+   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
+   ```
+4. Open `firmware/wind_meter`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+## Assembly
+
+**The mast and the rotor**
+
+1. Clean the two bearing seats in the mast. The bearings should go in with a firm push. If one drops in, print the mast again with a smaller seat (`bearing_d` in the design's source).
+2. Solder the cable to the reed switch. Hold the wire with pliers between the glass and any bend, because the glass cracks easily. Insulate both ends.
+3. Lay the switch upright in the window near the top of the mast, with the cable going down inside the wall into the hollow. Hold it with tape for now.
+4. Glue the magnet into the small pocket under the rotor's skirt with epoxy, level with the plastic, and let it set. Which side faces out does not matter.
+5. Push the bolt with one wide washer through the rotor from above. Put the second washer and the plain M5 nut on from below, and tighten them until the hub is held firmly. A drop of medium threadlocker on this nut helps, but keep it off the plastic.
+6. Press the upper bearing into the top of the mast. Lower the bolt through it.
+7. From below, slide the printed bearing spacer over the bolt, then press the lower bearing in, then add the locking nut. You need an 8 mm socket on a long extension, because the nut sits about 95 mm up inside the mast. Tighten it **until there is no play and the rotor still spins freely**. At least one full thread must show below the nut.
+8. **Pull the rotor up hard, and push it from side to side.** Nothing may move or click.
+9. Join a multimeter to the cable and turn the rotor slowly. The switch must **close once in every full turn, and only once**. If it closes twice or never, move the switch a little up or down. Only then fill the window with silicone, level with the mast, and check that the skirt does not touch it.
+
+**The case**
+
+10. **Finish all soldering before the battery goes into the case.** Heat can set a lithium cell on fire. Strap both boards to the tray and do all the wiring first.
+11. Tape the battery to the case base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **M2.5 × 14 mm** screws. Stick the LoRa antenna flat inside the hood's long wall.
+12. Screw the sunshade to the hood through the spacers with the four M2.5 × 12 mm screws and their nuts, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
+
+**Together**
+
+13. Bolt the pole socket under the carrier plate with the four countersunk M4 bolts first: the units cover them later.
+14. Screw the mast and the case base to the plate from below, with four M2.5 × 10 mm screws each. The mast stands at the end with the two rope eyes.
+15. Lead the switch's cable down through the plate, tie it to the slots so that it hangs in a small loop, and take it up through the hole under the case. Rain then drips off the loop. Seal the case's hole with silicone.
+16. Check plus and minus once more with a meter, plug in the battery, and close the hood with four M2.5 × 10 mm screws.
+17. **Test it on the table.** Turn the rotor by hand at about one turn a second for ten minutes. The next reports should show about 4.7 km/h.
+18. Drill the pipe 4.5 mm for the M4 bolt that goes through the pole socket, so that the meter can neither turn nor lift off.
+19. Thread the wire rope through both eyes and round the pole **below a fixed collar or bracket**, so that it cannot slip off the top, and close it with two clamps. Keep it clear of the rotor.
+
+## Where to put it
+
+- **Not above people**, paths, seats or cars, and out of children's reach.
+- **High and open.** Weather services measure at 10 m above open ground, with every obstacle at least ten times its height away ([KNMI](https://www.knmi.nl/research/observations-data-technology/projects/potential-wind)). A garden or a roof will not reach that, so your readings will be lower or more restless than the forecast's. They are still useful to compare one day with another.
+- **On a roof**, set the pole as high above the roof as you can hold it firmly. Wind speeds up and swirls just above a roof.
+- **Upright.** Check the pole with a spirit level both ways.
+- **Panel toward the midday sun**, rotor behind it. In India that means the panel to the south.
+- **A firm pole.** Fix it at two points. A pole that shakes wears the bearings and strains the plastic.
+- **Work at height is dangerous.** Do it on a calm, dry day with a second person, and stay well clear of power lines.
+
+## Calibration
+
+Do this before you trust the numbers. You need a good anemometer to compare with. A tested handheld one will do.
+
+1. Hold the other anemometer beside the rotor at the same height, about half a metre away across the wind.
+2. Choose a steady wind of 15 km/h or more. Note its average over ten minutes, and then the meter's `wind_speed_kmh`.
+3. New `wind_mm_per_turn` = old value × the other anemometer's speed ÷ the meter's speed. For example, 1300 × 21.3 ÷ 19.5 = 1420.
+4. Repeat on days with stronger wind, and take the average.
+
+A car is a rougher way: hold the meter well above the roof on a private, empty road with no wind, drive both ways at a steady speed, and take the average. Somebody else must drive.
+
+In light wind the rotor turns slower than this simple sum says, and below some 2 to 3 m/s (7 to 11 km/h) it may not start at all. This is a calculation for bearings with grease. Washing out the grease and using a drop of light oil helps, but the bearings then need oil every year.
+
+## Setting it up
+
+1. Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The wind meter has its own card there.
+2. Open the card's settings and give it a name. These settings belong to the meter:
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Wind for one turn** (`wind_mm_per_turn`) | 1300 | Millimetres of wind that pass in one turn, 100 to 20000. See [Calibration](#calibration) |
+| **Time between readings** (`period_s`) | 600 s | How often it reports |
+
+It reports:
+
+| Name | Meaning |
+|---|---|
+| `wind_speed_kmh` | Average wind of about the last ten minutes |
+| `wind_gust_kmh` | Strongest gust of about three seconds since the last report |
+| `sensor_fault` | No turn at all for three days: look at the rotor |
+| `temperature_c` | Inside the case, **not the air**. The sun heats it |
+| `battery_mv`, `charging`, `battery_low` | Its battery |
+
+To be warned of strong wind, set a limit for the gust on the receiver.
+
+### Settings over USB
+
+Connect the sensor by USB and open the Arduino IDE's Serial Monitor at any speed, with line ending "New Line". Type `help` for the commands and `show` for the settings, for example `set wind_mm_per_turn 1420`. Close the Serial Monitor and the sensor starts again with them.
+
+## Using a LoRaWAN gateway
+
+You need a LoRaWAN gateway in range and a network server, such as The Things Stack or ChirpStack 4. The home receiver is not a LoRaWAN gateway. The firmware is set to India's IN865 band. For another country, change `LORAWAN_REGION` in `config.h`, and check that your antenna and the home receiver's frequency are allowed there.
+
+1. Connect the sensor by USB as [above](#settings-over-usb) and type `show` to see its DevEUI. Register it on your network server as an OTAA device, Class A, LoRaWAN 1.0.4 with regional parameters RP002-1.0.4, and then type:
+   ```
+   joineui 0000000000000000
+   appkey  <the 32 digits from the network server>
+   link lorawan
+   ```
+2. Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks. It gives the same names as the table above.
+3. To pass readings on to Boodskap, follow the LoRaWAN steps in your Boodskap Space.
+
+A sensor that has its keys can also be moved from the receiver's web page. If it cannot join in six tries, it comes back to the receiver by itself.
+
+Settings can be changed with a downlink on port 1. The meter takes it after its next reading.
+
+| JSON, with the formatter | Bytes | What it does |
+|---|---|---|
+| `{"period_minutes": 15}` | `00 01 88 0E` | Minutes between readings, 1 to 720 |
+| `{"wind_mm_per_turn": 1420}` | `00 1D 98 16` | 1420 mm of wind for one turn |
+| `{"link": "receiver"}` | `02` | Go back to the home receiver |
+
+The meter keeps within 30 seconds of sending a day, which is The Things Network's fair use limit. On a slow link it therefore reports less often than you asked, and an early gust report may have to wait.
+
+## Battery life
+
+**These are estimates. Nothing has been measured.** With the home receiver the meter should use about 4 mAh a day. The switch adds up to 0.36 mAh a day, if the rotor stops where the switch is closed. A 500 mAh cell would then last **roughly three months without any sun**. The panel should refill a day's use in well under an hour of good sun. LoRaWAN over a long distance and many gust reports use more. Below 3.55 V it reports only once an hour.
+
+## Using the wind part elsewhere
+
+The mast, rotor and switch form a unit of their own, meant to go on a weather station too. It needs only two wires, which come out below, and four M2.5 screws from below, in a rectangle of 30 × 32 mm. That is the same pattern as the solar case and the [rain gauge](https://github.com/boodskap/rain-gauge)'s rain part. Leave a hole for the cable under the middle of the mast, and keep other parts below the cups and at least 100 mm from the bolt. In the program, [`wind_math.h`](firmware/wind_meter/wind_math.h) does all the counting and uses no Arduino code.
+
+## Limits and cautions
+
+- **Not for safety decisions**, such as cranes, scaffolding, drones, boats or storm warnings, and not for official records or insurance claims. Reports can get lost, and an uncalibrated reading can be far off.
+- **Strength is only a calculation.** We checked wind of 180 km/h on a computer, with allowances for hot plastic and shaking, and aimed for twice the strength needed:
+
+  | Part | Estimated strength, times what is needed |
+  |---|---|
+  | Rotor, spinning at its fastest | 2.4 |
+  | Mast | 2.8 |
+  | Carrier plate | 2.8 |
+  | Pole socket | 3.6, only a rough figure |
+
+  In the same check **a poor print of the rotor or the mast would break in that wind**. The screws, bolts, bearings, pole and wire rope were not checked, nor was damage from years of shaking, sun and turning. If a cyclone is forecast, take the meter down beforehand.
+- **Keep fingers, hair and cables away** from the turning rotor.
+- **Lightning.** A metal pole in an open place can attract it. Do not make it the highest point near a house, ask an electrician about earthing, and stay away from it in a storm.
+- **The switch wears.** In light wind it closes some 30 to 60 million times a year, so it may need replacing after a few years.
+- **Dust, insects and salt** make the bearings stiff, and the meter then reads low. Listen to it and spin it by hand once a year.
+- **Ice and hail** can stop or break the rotor.
+- **Magnets are dangerous if swallowed.** Keep them away from children.
+- **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging.
+- **The case** sheds rain but is not sealed against standing water.
+- **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
+- **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
+
+## To make this a product
+
+This design is free to take and improve. What we would do next:
+
+**Test what is untested**
+
+- Calibration in a wind tunnel, from the lowest wind that turns the rotor up to storm speed, with several printed rotors.
+- Spin rotors faster and faster behind a shield until they break, new ones and ones that spent a year in the sun, and set the rotor's life from that.
+- Shaking: whether the mast, plate and pole ring at a speed that the rotor reaches in ordinary wind.
+- Whether the ring keeps hold of a cracked arm, the locking nut stays tight, and the wire rope catches the unit.
+- Whether the switch closes exactly once in a turn, hot and cold, at every speed.
+- Radio range, battery life, rain and dust tightness on real units.
+
+**Improve**
+
+- Mould the rotor in one piece from a glass-filled, sun-proof plastic, and balance it.
+- Use stainless or ceramic bearings with a better seal against dust.
+- Replace the reed switch by a low-power magnetic sensor chip that does not wear, with several magnets for quicker and finer gusts.
+- Correct the reading in light wind from a measured curve, and store each unit's own calibration.
+- Report a missing rotor sooner, for example by comparing with other stations nearby.
+- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Give every unit its own radio key at the factory.
+
+**Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
+
+- Wind measurement: WMO Guide No. 8, ISO 17713-1 for testing rotating anemometers in a wind tunnel, and IEC 61400-12-1, whose annexes sort cup anemometers into classes.
+- Wind load on the mounting: IS 875 Part 3 in India.
+- Radio: equipment type approval (WPC ETA) in India, CE under the Radio Equipment Directive in Europe, FCC in the United States.
+- Battery: IEC 62133-2 (IS 16046 in India) and UN 38.3 for transport.
+- Case: IEC 60529 for the IP rating.
+
+## In this repository
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/wind_meter`](firmware/wind_meter) | The program. `wind_meter.ino` and `wind_math.h` are about wind. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the design's source |
+| [`docs`](docs) | Wiring diagram and pictures |
+| [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+
+## License
+
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
