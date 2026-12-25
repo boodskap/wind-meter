@@ -4,15 +4,15 @@
  "target": 2,
  "body": "pole_socket",
  "inputs": [
-  "0.5 * 1.2 kg/m3 * (50 m/s)^2 * 1.5 * (rotor.xsize * rotor.zsize + 34 mm * mast.high + shade.ysize * 50 mm)",
+  "0.5 * 1.2 kg/m3 * (50 m/s)^2 * 1.5 * (rotor.xsize * rotor.zsize + 34 mm * mast.high + shade.ysize * 53 mm)",
   "mast.high"
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=dd9cbmh2166136261;axis=z;parts=067zc,2,0 34kmh,1,0 3xg6c,1,1 4iv5w,2,0 5gjkq,1,0 5rywu,1,0 acm94,1,0 b5uka,1,0 ddtuj,1,0 f15ex,1,0 gr9li,1,1 gzcab,1,0 i5k1j,1,0 i603r,1,0 kwoh1,1,0 lg09o,1,0 ojxsz,1,0 rvfg0,1,0 skaq5,1,0 stak5,1,0 uojy0,5,0;3xg6c:contact=-29,29,-16.7,16.8 -29,29,-16.8,16.8 0,60,10,60;gr9li:contact=-29,29,-29,29 -29,29,-29,29 0,60,0,0;0.5 * 1.2 kg/m3 * (50 m/s)^2 * 1.5 * (rotor.xsize * rotor.zsize + 34 mm * mast.high + shade.ysize * 50 mm) @ rotor.xsize:mm1:161.2582 rotor.zsize:mm1:46.98054 mast.high:mm1:135 shade.ysize:mm1:74 @ ((0.5*0.0000012*(50000)^2*1.5*(rotor.xsize*rotor.zsize+34*mast.high+shade.ysize*50))/1000000)=35.6985;mast.high @ mast.high:mm1:135 @ mast.high=135;i5k1j:layout=6210,0,0,-49,-79.5,58,58,60;b5uka:layout=26600,0,8.4,-54.6,-141.5,58,58,60;f15ex:layout=3400,0,0,61,-59.1,58,58,60;#=42p0ja",
+  "loads": "source=dlecqob2166136261;axis=z;parts=067zc,2,0 34kmh,1,0 3xg6c,1,1 4iv5w,2,0 5gjkq,1,0 5rywu,1,0 acm94,1,0 b5uka,1,0 ddtuj,1,0 f15ex,1,0 gr9li,1,1 gzcab,1,0 i5k1j,1,0 i603r,1,0 kwoh1,1,0 lg09o,1,0 ojxsz,1,0 rvfg0,1,0 skaq5,1,0 stak5,1,0 uojy0,5,0;3xg6c:contact=-29,29,-16.7,16.8 -29,29,-16.8,16.8 0,60,10,60;gr9li:contact=-29,29,-29,29 -29,29,-29,29 0,60,0,0;0.5 * 1.2 kg/m3 * (50 m/s)^2 * 1.5 * (rotor.xsize * rotor.zsize + 34 mm * mast.high + shade.ysize * 53 mm) @ rotor.xsize:mm1:161.2582 rotor.zsize:mm1:46.98054 mast.high:mm1:135 shade.ysize:mm1:74 @ ((0.5*0.0000012*(50000)^2*1.5*(rotor.xsize*rotor.zsize+34*mast.high+shade.ysize*53))/1000000)=36.198;mast.high @ mast.high:mm1:135 @ mast.high=135;i5k1j:layout=6210,0,0,-49,-79.5,58,58,60;b5uka:layout=26600,0,8.4,-54.6,-141.5,58,58,60;f15ex:layout=3400,0,0,61,-62.1,58,58,60;#=i06bh8",
   "touches": "0=1;0:3xg6c=1;1=1;1:3xg6c=1;2=0",
   "strength": "formed=",
-  "answer": "source=dd9cbmh2166136261;axis=z;solid=3209421691;strength=117823570;up=[0,0,-1];asked=217156670;seconds=19",
+  "answer": "source=dlecqob2166136261;axis=z;solid=3209421691;strength=117823570;up=[0,0,-1];asked=3414899726;seconds=47",
   "edges": "1rg5orz=z 48~59 10~59 near max:59 max0:37.24|cross_bolt hole [0,1,0] from [-2.24,-20.8,32.76] to [2.24,-17.05,37.24] 0t7z-m3x4-253-hmgi-@k2cz;1o1fwrw=z 10~22 10~59 near min:10 min0:32.76|cross_bolt hole [0,1,0] from [-2.24,-20.8,32.76] to [2.24,-17.05,37.24] 0t7z-m3x4-253-hmgi-@k2cz;dvpvgr=x 0~0 -23.2~23.2 median min0:-17.2 max:23.2,y 0~0 -23.2~23.2 median min0:-17.2 max:23.2,z -115~-115 0~10 near min:0 min:0|bore hole [0,0,-1] from [-17.2,-17.2,10] to [17.2,17.2,59] 0t7z-lpm3-312-@jxgg"
  },
  "partBox": [
@@ -60,7 +60,7 @@
     "plate_bolts hole [0,0,1] from [-23.2,-23.2,0] to [-18.8,-18.8,10] 0t7z-lbb2-314-v0s6-bl0k-@e3vm"
    ],
    "through": [0,0,"-115 mm"],
-   "force": ["36 N",0,0]
+   "force": ["37 N",0,0]
   }
  ]
 }

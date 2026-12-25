@@ -29,7 +29,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [If the rotor breaks](#if-the-rotor-breaks-or-comes-loose) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibration](#calibration) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [If the rotor breaks](#if-the-rotor-breaks-or-comes-loose) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibration](#calibration) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -37,7 +37,7 @@ flowchart LR
 
 ![Exploded view of the wind meter with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the small screws and cables are not shown.
+The pictures are drawn from the 3D model and show the hand-wired version without the [circuit board](#circuit-board). Small details on the bought boards are simplified, and the small screws and cables are not shown.
 
 ## How it works
 
@@ -147,6 +147,44 @@ The reed switch works either way round. The radio board uses D1 to D5 and D8 to 
 > [!CAUTION]
 > **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, and a wrong one can destroy the board. If you must change a cell's plug, cut and solder **one wire at a time**, because the two bare ends must never touch.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above, 44 × 40 mm in size. The radio boards are the same bought ones, and the program does not change. It also has a transistor that is meant to protect the XIAO from a battery with plus and minus swapped.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. Measure your own LoRa kit first: the height of its sockets (8.5 mm) is our guess.
+
+**Files** in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, a 3D model, and in `fabrication` the files for the board maker (`wind_meter_gerbers.zip`), the parts list, the placement file, the [schematic](hardware/pcb/fabrication/wind_meter_schematic.pdf) and an assembly drawing. The parts list has no shop numbers yet, so whoever orders must fill them in and check each part's direction.
+
+**To order:** 2 layers, 1.6 mm thick, lead-free finish. The board maker can fit the small parts. The sockets, pins and radio boards are soldered by hand. The board and its parts are not in the cost above.
+
+| Socket on the board | What goes in |
+|---|---|
+| BATTERY, JST PH 2-pin | The battery. Nothing else may use this type |
+| SOLAR, JST XH 2-pin | The panel |
+| HEAT SW, JST XH 3-pin | The heat switch, on the two outer pins, either way round |
+| WIND SW, JST XH 4-pin | The switch in the mast, on the two outer pins marked S, either way round |
+
+**Putting it together**
+
+1. Solder the small parts, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that the wires touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery comes near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. First power it from USB only, without the battery, and load the program. **Check the battery's plus and minus with a meter** before you plug it in, without USB.
+
+**In the case**
+
+1. Cut all pins under the board to 2 mm or less, and stick insulating (Kapton) tape over the steel screw heads on the tray. Two of them are under or beside the board.
+2. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct. The cable tie slots are not made for this board.
+3. Stick a soft foam pad, about 10 × 12 mm and 7 mm thick, on the flat top of the LoRa board, between its two rows of pin tips and at the end away from its button. The closed hood then presses the board down. The gap there is 5.7 mm in the 3D model. Measure yours, and take foam that is 1 to 1.5 mm thicker.
+
+The board needs the present hood, which is 38.4 mm high as printed. Hoods from before 25 December 2026, 23:00 India time, are 3 mm lower and too small. In the [assembly](#assembly) below, the board takes the place of the hand wiring in step 10, and the foam pad goes on before you close the hood in step 16.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -187,7 +225,7 @@ Throw the part away if it cracks, creaks or shows white marks. The figures are t
 > [!WARNING]
 > **Keep the battery in another place until step 15.** Heat or a slipped iron can set a lithium cell on fire. All soldering comes first.
 
-10. Strap both boards to the tray and do all the wiring there. Solder on the boards' halves of the three plugs, and the heat switch on wires long enough to reach the battery.
+10. If you use the [circuit board](#circuit-board), prepare it and the tray as described there. Otherwise strap both radio boards to the tray with a cable tie through the slots beside them, and do all the wiring there. Solder on the boards' halves of the three plugs, and the heat switch on wires long enough to reach the battery.
 11. Screw the sunshade to the hood through the spacers with the four M2.5 × 12 mm screws and their nuts, and bond in the panel. Lead its wires through the wire sleeve into the hood and solder on their plug. Seal the panel's edge, the sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
 
 ### Together
@@ -295,7 +333,9 @@ The mast, rotor and switch form a unit of their own, meant to go on a weather st
   | Rotor, spinning at its fastest | 2.3 | 2.5 |
   | Mast | 2.7 | 2.6 |
   | Carrier plate | 2.7 | 2.6 |
-  | Pole socket | 3.2 | 3.0 |
+  | Pole socket | 3.1 | 3.0 |
+
+  A push of 100 N (about 10 kg) on the case, from three directions, gave at least 2.5 for the plate and 4.2 for the pole socket.
 
   These are for a typical good print. In the same check **a poor print of any of the four would break in the gust**, which is why we ask for the [pull test](#test-every-print-by-pulling-it). The screws, bolts, bearings and wire rope were not simulated, nor was damage from years of shaking, sun and turning. If a cyclone is forecast, take the meter down beforehand.
 - **Starting in light wind** was only simulated. An earlier shape of this rotor could stay stuck at some angles even in strong wind. The present one started from all the angles we tried, at 18 km/h.
@@ -330,7 +370,8 @@ This design is free to take and improve. What we would do next:
 - Replace the reed switch by a low-power magnetic sensor chip that does not wear, with several magnets for quicker and finer gusts.
 - Correct the reading in light wind from a measured curve, and store each unit's own calibration.
 - Report a missing rotor sooner, for example by comparing with other stations nearby.
-- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Build and test the [circuit board](#circuit-board). The next step is one board with its own certified radio module instead of the two bought ones.
+- Seal the case with a gasket and a vent.
 - Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
@@ -347,7 +388,7 @@ This design is free to take and improve. What we would do next:
 |---|---|
 | [`firmware/wind_meter`](firmware/wind_meter) | The program. `wind_meter.ino` and `wind_math.h` are about wind. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the design's source with its strength tests |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the design's source with its strength tests, and the [circuit board](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

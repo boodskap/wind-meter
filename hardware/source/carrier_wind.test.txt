@@ -9,9 +9,9 @@
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=dd9cbmh2166136261;axis=z;parts=067zc,2,0 34kmh,1,0 3xg6c,1,0 4iv5w,2,0 5gjkq,1,0 5rywu,1,0 acm94,1,0 b5uka,1,0 cew54,1,1 ddtuj,1,0 f15ex,1,0 gzcab,1,0 i5k1j,1,1 i603r,1,0 kwoh1,1,0 lg09o,1,0 ojxsz,1,1 rvfg0,1,0 skaq5,1,0 stak5,1,0 uojy0,5,0;cew54:contact=-29,29,-29,29 -147,36,-78,-20 0,12,0,0;i5k1j:contact=-29,29,-23,23 -147,36,-23,23 0,12,12,12;ojxsz:contact=-29,29,-23,23 -147,36,-147,-73 0,12,12,12;cew54:material=ASA;0.5 * 1.2 kg/m3 * (50 m/s)^2 * 1.5 * (rotor.xsize * rotor.zsize + 34 mm * mast.high) @ rotor.xsize:mm1:161.2582 rotor.zsize:mm1:46.98054 mast.high:mm1:135 @ ((0.5*0.0000012*(50000)^2*1.5*(rotor.xsize*rotor.zsize+34*mast.high))/1000000)=27.3735;mast.high @ mast.high:mm1:135 @ mast.high=135;i5k1j:layout=6210,0,0,0,79.5,58,183,12;b5uka:layout=26600,0,8.4,5.6,141.5,58,183,12;#=6rjgn9",
+  "loads": "source=dlecqob2166136261;axis=z;parts=067zc,2,0 34kmh,1,0 3xg6c,1,0 4iv5w,2,0 5gjkq,1,0 5rywu,1,0 acm94,1,0 b5uka,1,0 cew54,1,1 ddtuj,1,0 f15ex,1,0 gzcab,1,0 i5k1j,1,1 i603r,1,0 kwoh1,1,0 lg09o,1,0 ojxsz,1,1 rvfg0,1,0 skaq5,1,0 stak5,1,0 uojy0,5,0;cew54:contact=-29,29,-29,29 -147,36,-78,-20 0,12,0,0;i5k1j:contact=-29,29,-23,23 -147,36,-23,23 0,12,12,12;ojxsz:contact=-29,29,-23,23 -147,36,-147,-73 0,12,12,12;cew54:material=ASA;0.5 * 1.2 kg/m3 * (50 m/s)^2 * 1.5 * (rotor.xsize * rotor.zsize + 34 mm * mast.high) @ rotor.xsize:mm1:161.2582 rotor.zsize:mm1:46.98054 mast.high:mm1:135 @ ((0.5*0.0000012*(50000)^2*1.5*(rotor.xsize*rotor.zsize+34*mast.high))/1000000)=27.3735;mast.high @ mast.high:mm1:135 @ mast.high=135;i5k1j:layout=6210,0,0,0,79.5,58,183,12;b5uka:layout=26600,0,8.4,5.6,141.5,58,183,12;#=hf9qiu",
   "strength": "formed=",
-  "answer": "source=dd9cbmh2166136261;axis=z;solid=2562026514;strength=117823570;up=[0,0,1];asked=100065899;seconds=28",
+  "answer": "source=dlecqob2166136261;axis=z;solid=1372726629;strength=117823570;up=[0,0,1];asked=100065899;seconds=36",
   "edges": "1wqucry=none"
  },
  "partBox": [

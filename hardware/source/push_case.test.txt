@@ -1,0 +1,63 @@
+{
+ "title": "Push on the case",
+ "format": "5.158",
+ "target": 2,
+ "body": "carrier",
+ "inputs": [
+  "hood.top"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=dlecqob2166136261;axis=z;parts=067zc,2,0 34kmh,1,0 3xg6c,1,0 4iv5w,2,0 5gjkq,1,0 5rywu,1,0 acm94,1,0 b5uka,1,0 cew54,1,1 ddtuj,1,0 f15ex,1,0 gzcab,1,0 i5k1j,1,1 i603r,1,0 kwoh1,1,0 lg09o,1,0 ojxsz,1,1 rvfg0,1,0 skaq5,1,0 stak5,1,0 uojy0,5,0;cew54:contact=-29,29,-29,29 -147,36,-78,-20 0,12,0,0;i5k1j:contact=-29,29,-23,23 -147,36,-23,23 0,12,12,12;ojxsz:contact=-29,29,-23,23 -147,36,-147,-73 0,12,12,12;cew54:material=ASA;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;5gjkq:layout=3400,0,0,-110,34.2,58,183,12;#=vqiqns",
+  "strength": "formed=",
+  "answer": "source=dlecqob2166136261;axis=z;solid=1372726629;strength=3414762628;up=[0,0,1];asked=1175868808;seconds=42",
+  "edges": "19ywfij=x 0~0 -17.4~17.4 middle min0:-4.5 max0:4.5,y -110~-110 -126.4~-93.6 middle min0:-114.5 max0:-105.5,z 53~53 7~12 near max:12 max:12|cable_up hole [0,0,-1] from [-4.5,-114.5,0] to [4.5,-105.5,12] 0t7z-lpm3-314-@spo2"
+ },
+ "partBox": [
+  [-29,-147,0],
+  [29,36,12]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Bolt 1",
+   "faces": [
+    "socket_bolts hole [0,0,1] from [-23.2,-30.2,0] to [-18.8,-25.8,9.9] 0t7z-bkrc-314-dz50-bbrj-@zm8n"
+   ]
+  },
+  {
+   "name": "Bolt 2",
+   "faces": [
+    "socket_bolts hole [0,0,1] from [18.8,-30.2,0] to [23.2,-25.8,9.9] 0t7z-seke-314-jocr-31mm-@2vuo"
+   ]
+  },
+  {
+   "name": "Bolt 3",
+   "faces": [
+    "socket_bolts hole [0,0,1] from [18.8,-72.2,0] to [23.2,-67.8,9.9] 0t7z-em1k-314-bbrj-dz50-@na6t"
+   ]
+  },
+  {
+   "name": "Bolt 4",
+   "faces": [
+    "socket_bolts hole [0,0,1] from [-23.2,-72.2,0] to [-18.8,-67.8,9.9] 0t7z-lbb2-314-31mm-jocr-@llni"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "case_mount hole [0,0,-1] from [-17.4,-126.4,7] to [-14.6,-123.6,12] 0t7z-f0ke-314-7jl1-pbeo-@zvom",
+    "case_mount hole [0,0,-1] from [-17.4,-96.4,7] to [-14.6,-93.6,12] 0t7z-uky2-314-pbeo-7jl1-@10jj",
+    "case_mount hole [0,0,-1] from [14.6,-126.4,7] to [17.4,-123.6,12] 0t7z-s3sa-314-h41e-h0qz-@epp9",
+    "case_mount hole [0,0,-1] from [14.6,-96.4,7] to [17.4,-93.6,12] 0t7z-vgla-314-h0qz-h41e-@75vs"
+   ],
+   "through": [0,"-110 mm","53 mm"],
+   "force": ["100 N",0,0]
+  }
+ ]
+}
