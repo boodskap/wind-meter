@@ -4,6 +4,10 @@ A small solar wind meter that you can print and build yourself. Three cups turn 
 
 ![The wind meter: a three-cup rotor on a mast, beside a small case with a solar panel, both on one plate over a pole](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, run on a real board or tried in wind yet. Have someone qualified check the design, the mounting and the wiring before you put it up. Never mount it above a place where people walk, sit or park. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -149,9 +153,7 @@ The reed switch works either way round. The radio board uses D1 to D5 and D8 to 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#wind-meter).
 
 The board replaces the wiring above, 44 × 40 mm in size. The radio boards are the same bought ones, and the program does not change. It also has a transistor that is meant to protect the XIAO from a battery with plus and minus swapped.
 
