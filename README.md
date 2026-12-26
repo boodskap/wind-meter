@@ -160,6 +160,8 @@ The board replaces the wiring above, 44 × 40 mm in size. The radio boards are t
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. Measure your own LoRa kit first: the height of its sockets (8.5 mm) is our guess.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/wind_meter_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Files** in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, a 3D model, and in `fabrication` the files for the board maker (`wind_meter_gerbers.zip`), the parts list, the placement file, the [schematic](hardware/pcb/fabrication/wind_meter_schematic.pdf) and an assembly drawing. The parts list has no shop numbers yet, so whoever orders must fill them in and check each part's direction.
 
 **To order:** 2 layers, 1.6 mm thick, lead-free finish. The board maker can fit the small parts. The sockets, pins and radio boards are soldered by hand. The board and its parts are not in the cost above.
